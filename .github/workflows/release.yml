@@ -1,0 +1,61 @@
+name: Release
+
+# Creates a GitHub release whenever the version in manifest.json changes on main.
+on:
+  push:
+    branches: [main]
+    paths: [manifest.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read version
+        id: v
+        run: echo "version=$(jq -r .version manifest.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Skip if this version is already released
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "v${{ steps.v.outputs.version }}" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build zip
+        if: steps.check.outputs.exists == 'false'
+        run: |
+          mkdir -p dist/BetterToddle
+          cp manifest.json background.js rules.json content.js content.css popup.html popup.js README.md dist/BetterToddle/
+          cd dist && zip -r "BetterToddle-${{ steps.v.outputs.version }}.zip" BetterToddle
+
+      - name: Create release
+        if: steps.check.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="${{ steps.v.outputs.version }}"
+          cat > notes.md <<NOTES
+          BetterToddle $V, an unofficial Chrome extension that restyles Toddle.
+
+          **Install**
+          1. Download \`BetterToddle-$V.zip\` below and unzip it.
+          2. Open \`chrome://extensions\` and turn on **Developer mode**.
+          3. Click **Load unpacked** and choose the \`BetterToddle\` folder.
+          4. Reload Toddle.
+
+          Not affiliated with Toddle. It doesn't read or store your login.
+          NOTES
+          gh release create "v$V" "dist/BetterToddle-$V.zip" \
+            --target "${{ github.sha }}" \
+            --title "BetterToddle $V" \
+            --notes-file notes.md
