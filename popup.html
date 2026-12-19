@@ -1,0 +1,149 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>BetterToddle</title>
+    <style>
+      :root {
+        --bg: #0f1115;
+        --card: #181b22;
+        --line: #262a33;
+        --text: #e7e9ee;
+        --muted: #8b92a1;
+        --accent: #6366f1;
+      }
+      * { box-sizing: border-box; }
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        width: 300px;
+        margin: 0;
+        padding: 14px;
+        background: var(--bg);
+        color: var(--text);
+        font-size: 13px;
+      }
+      header { margin-bottom: 12px; }
+      h1 { font-size: 16px; margin: 0; font-weight: 700; }
+      .sub { color: var(--muted); font-size: 11px; margin-top: 2px; }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 4px 12px;
+        margin-bottom: 10px;
+      }
+      .card-title {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        padding: 8px 0 4px;
+      }
+
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 9px 0;
+        border-top: 1px solid var(--line);
+        cursor: pointer;
+      }
+      .row:first-of-type { border-top: none; }
+      .row span { font-size: 13px; }
+
+      /* Toggle switch */
+      input[type="checkbox"] {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 34px;
+        height: 20px;
+        border-radius: 999px;
+        background: #3a3f4b;
+        position: relative;
+        cursor: pointer;
+        margin: 0;
+        flex-shrink: 0;
+        transition: background 0.2s ease;
+      }
+      input[type="checkbox"]::after {
+        content: "";
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #fff;
+        transition: transform 0.2s ease;
+      }
+      input[type="checkbox"]:checked { background: var(--accent); }
+      input[type="checkbox"]:checked::after { transform: translateX(14px); }
+      input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+      .stats {
+        padding: 12px 0 10px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+      }
+      .stats .label { color: var(--muted); font-size: 12px; }
+      .stats .value { font-size: 22px; font-weight: 700; }
+      .stats .value small { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 2px; }
+      .hint { color: var(--muted); font-size: 11px; padding: 0 0 10px; }
+
+      button#reset {
+        width: 100%;
+        padding: 8px;
+        background: transparent;
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 12px;
+      }
+      button#reset:hover { background: var(--card); border-color: #3a3f4b; }
+
+      .footer { color: var(--muted); font-size: 11px; text-align: center; margin-top: 6px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>BetterToddle</h1>
+      <div class="sub">Unofficial add-on. Not affiliated with Toddle.</div>
+    </header>
+
+    <div class="card">
+      <div class="card-title">Look</div>
+      <label class="row"><span>Modern look (dark blue)</span><input type="checkbox" id="modernLook" /></label>
+      <label class="row"><span>Dark mode</span><input type="checkbox" id="darkMode" /></label>
+      <label class="row"><span>Animations</span><input type="checkbox" id="animations" /></label>
+      <label class="row"><span>Reduce motion</span><input type="checkbox" id="reduceMotion" /></label>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Speed</div>
+      <label class="row"><span>Block trackers</span><input type="checkbox" id="trackerBlocking" /></label>
+      <label class="row"><span>Faster message list</span><input type="checkbox" id="fasterList" /></label>
+      <label class="row"><span>Lazy-load images</span><input type="checkbox" id="lazyImages" /></label>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Measure</div>
+      <label class="row"><span>Reaction speed</span><input type="checkbox" id="measure" /></label>
+      <div class="stats">
+        <span class="label">Avg. time to show a reaction</span>
+        <span class="value"><span id="avg">–</span><small>ms</small></span>
+      </div>
+      <div class="hint" id="count">No reactions measured yet.</div>
+      <div style="padding-bottom: 10px;">
+        <button id="reset">Clear measurements</button>
+      </div>
+    </div>
+
+    <div class="footer">Changes apply after you reload the Toddle tab.</div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,423 @@
+/* ---- Dark mode (html.bt-dark) ----
+   A real dark theme for light pages: dark background and light text on the page
+   body, and native form controls and scrollbars switch to dark. Images and
+   colourful UI are left untouched, so nothing gets inverted. Pages that are
+   already dark are skipped by content.js. */
+html.bt-dark {
+  color-scheme: dark;
+}
+html.bt-dark body {
+  background-color: #121317 !important;
+  color: #e5e7eb !important;
+}
+
+/* ---- Animations (html.bt-anim) ----
+   Gentle fade-in for message rows as they appear, and a hover/press lift on buttons. */
+@keyframes bt-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes bt-pop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+html.bt-anim [role="listitem"] {
+  animation: bt-fade-in 0.25s ease-out both;
+}
+/* Button hover/press effects skip the emoji picker, so its grid never moves. */
+html.bt-anim button:not([class*="emoji-mart"]) {
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+html.bt-anim button:not([class*="emoji-mart"]):hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+html.bt-anim button:not([class*="emoji-mart"]):active {
+  transform: scale(0.97);
+}
+html.bt-anim .bt-pop {
+  animation: bt-pop 0.3s ease-out;
+}
+
+/* ---- Quick reactions bar (#bt-quickbar) ---- */
+.bt-quickbar {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483647;
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  background: #181b22;
+  border: 1px solid #262a33;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.bt-quickbar button {
+  width: 36px;
+  height: 36px;
+  font-size: 20px;
+  line-height: 1;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+.bt-quickbar button:hover {
+  background: #262a33;
+}
+
+/* ---- Quiet mode: hides the emoji picker while the Alt+] shortcut picks ---- */
+html.bt-quiet .emoji-mart,
+html.bt-quiet #bt-quickbar {
+  visibility: hidden !important;
+}
+
+/* ---- Page change fade (html.bt-page-enter) ---- */
+@keyframes bt-page-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+html.bt-anim.bt-page-enter #root > div {
+  animation: bt-page-in 0.3s ease-out both;
+}
+
+/* ---- Short notices (#bt-notice) ---- */
+.bt-notice {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 2147483647;
+  padding: 8px 12px;
+  background: #181b22;
+  color: #e7e9ee;
+  border: 1px solid #262a33;
+  border-radius: 8px;
+  font: 13px system-ui, sans-serif;
+  max-width: 420px;
+  word-break: break-word;
+  cursor: pointer;
+  user-select: text;
+}
+
+/* ---- Reduce motion (html.bt-nomotion) ---- */
+html.bt-nomotion *,
+html.bt-nomotion *::before,
+html.bt-nomotion *::after {
+  transition-duration: 0s !important;
+  animation-duration: 0s !important;
+  scroll-behavior: auto !important;
+}
+
+/* ---- Faster message list (html.tdx-cv) ----
+   content-visibility lets the browser skip layout and paint for message rows
+   scrolled out of view. */
+html.tdx-cv [role="listitem"] {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 72px;
+}
+
+html.tdx-cv [aria-label*="react" i],
+html.tdx-cv [title*="react" i] {
+  contain: layout style;
+}
+
+/* ---- Modern look (html.bt-modern): dark, blue accent. Styling only. ---- */
+html.bt-modern {
+  --bt-bg: #0a1324;
+  --bt-card: #111e36;
+  --bt-line: #22324f;
+  --bt-text: #e6edf7;
+  --bt-muted: #8b96a8;
+  --bt-accent: #3b82f6;
+  --bt-accent-soft: rgba(59, 130, 246, 0.16);
+  accent-color: var(--bt-accent);
+  color-scheme: dark;
+}
+html.bt-modern body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif !important;
+  background-color: var(--bt-bg) !important;
+  color: var(--bt-text) !important;
+  -webkit-font-smoothing: antialiased;
+}
+html.bt-modern a { color: #7cb3ff; text-decoration: none; }
+html.bt-modern a:hover { text-decoration: underline; }
+html.bt-modern [role="listitem"] {
+  border-radius: 12px !important;
+  border-color: var(--bt-line) !important;
+}
+html.bt-modern button,
+html.bt-modern [role="button"] {
+  border-radius: 10px !important;
+}
+html.bt-modern input,
+html.bt-modern textarea,
+html.bt-modern select {
+  background-color: var(--bt-card) !important;
+  color: var(--bt-text) !important;
+  border: 1px solid var(--bt-line) !important;
+  border-radius: 10px !important;
+}
+html.bt-modern input:focus,
+html.bt-modern textarea:focus {
+  outline: 2px solid var(--bt-accent) !important;
+  outline-offset: 0 !important;
+}
+html.bt-modern ::selection { background: var(--bt-accent-soft); }
+html.bt-modern ::-webkit-scrollbar { width: 10px; height: 10px; }
+html.bt-modern ::-webkit-scrollbar-thumb { background: #2a3344; border-radius: 10px; border: 2px solid var(--bt-bg); }
+html.bt-modern ::-webkit-scrollbar-track { background: transparent; }
+
+/* ---- Modern look fixes: dark header bar ---- */
+html.bt-modern body > #root header {
+  background-color: var(--bt-bg) !important;
+  border-color: var(--bt-line) !important;
+}
+
+/* ---- Modern look: force the whole page background to dark blue ---- */
+html.bt-modern,
+html.bt-modern body,
+html.bt-modern #root,
+html.bt-modern #root > div {
+  background-color: #0a1324 !important;
+}
+
+/* ---- Home tiles and class cards as a list (Modern look) ---- */
+html.bt-modern .bt-home-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: 760px !important;
+  margin: 16px auto !important;
+}
+html.bt-modern .bt-home-item {
+  position: relative;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+html.bt-modern .bt-row {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 14px !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 56px !important;
+  padding: 8px 14px !important;
+  border-radius: 12px !important;
+  background-color: #0b1628 !important;
+  border: 1px solid #22324f !important;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+html.bt-modern .bt-row:hover {
+  transform: translateX(4px);
+  background-color: #12203a !important;
+}
+html.bt-modern .bt-row-icon {
+  flex: 0 0 40px !important;
+  width: 40px !important;
+  height: 40px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+html.bt-modern .bt-row-icon img,
+html.bt-modern .bt-row-icon svg {
+  max-width: 36px !important;
+  max-height: 36px !important;
+}
+html.bt-modern .bt-row-text {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html.bt-modern .bt-row-text * { background: transparent !important; box-shadow: none !important; }
+
+/* Labels: no dark pills or shadows behind text */
+html.bt-modern body * {
+  text-shadow: none !important;
+}
+
+/* ---- Loading animations: staggered fade-in ---- */
+@keyframes bt-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+html.bt-anim .bt-home-item {
+  animation: bt-rise 0.35s ease-out both;
+  animation-delay: calc(var(--bt-i, 0) * 40ms);
+}
+html.bt-anim main h1,
+html.bt-anim main h2,
+html.bt-anim main h3 {
+  animation: bt-rise 0.3s ease-out both;
+}
+
+/* Early dark paint before settings load */
+html.bt-early, html.bt-early body { background-color: #0a1324 !important; }
+
+/* My Classes list: use the full width of its column */
+html.bt-modern .bt-class-list {
+  max-width: none !important;
+  margin: 8px 0 !important;
+}
+html.bt-modern .bt-class-list .bt-row-icon,
+html.bt-modern .bt-class-list .bt-row-icon * {
+  border-radius: 8px !important;
+}
+
+/* ---- Loading: replace the ball with a sliding line (Modern look) ---- */
+@keyframes bt-slide {
+  0%   { transform: translateX(-60px); }
+  50%  { transform: translateX(60px); }
+  100% { transform: translateX(-60px); }
+}
+html.bt-modern .bt-spinner {
+  position: relative !important;
+  animation: none !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  overflow: visible !important;
+}
+html.bt-modern .bt-spinner > *,
+html.bt-modern .bt-spinner circle,
+html.bt-modern .bt-spinner path {
+  opacity: 0 !important;
+  animation: none !important;
+}
+/* The line itself: a fixed element in the middle of the screen. */
+#bt-loader {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 160px;
+  height: 3px;
+  margin: -1.5px 0 0 -80px;
+  border-radius: 3px;
+  background: rgba(59, 130, 246, 0.18);
+  overflow: hidden;
+  z-index: 2147483647;
+  pointer-events: none;
+}
+#bt-loader span {
+  position: absolute;
+  left: 60px;
+  top: 0;
+  width: 40px;
+  height: 3px;
+  border-radius: 3px;
+  background: #3b82f6;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.6);
+  animation: bt-slide 1.2s ease-in-out infinite;
+}
+html.bt-modern .bt-spinner { visibility: hidden !important; }
+
+/* Badges: inside the row, on the right. */
+html.bt-modern .bt-home-item .bt-badge {
+  position: absolute !important;
+  left: auto !important;
+  right: 14px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  margin: 0 !important;
+  z-index: 2;
+}
+
+/* Borders: muted navy everywhere, so no bright white lines between items. */
+html.bt-modern body *:not(.bt-badge) {
+  border-color: var(--bt-line) !important;
+}
+
+/* ---- Message box spacing ---- */
+html.bt-modern textarea,
+html.bt-modern [contenteditable="true"],
+html.bt-modern [contenteditable=""] {
+  padding: 12px 14px !important;
+  line-height: 1.45 !important;
+  border-radius: 10px !important;
+  background-color: var(--bt-card) !important;
+  border: 1px solid var(--bt-line) !important;
+}
+html.bt-modern [contenteditable="true"] p { margin: 0 !important; }
+
+/* ---- Clearer text: brighter muted text ---- */
+html.bt-modern { --bt-muted: #a9b6cc; }
+
+/* ---- Chat list: badges under the date, no white selected box ---- */
+html.bt-modern .bt-chat-list .bt-home-item .bt-badge {
+  top: auto !important;
+  bottom: 8px !important;
+  right: 14px !important;
+  transform: none !important;
+}
+html.bt-modern .bt-chat-list .bt-row *:not(.bt-badge):not(.bt-badge *):not(img) {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+html.bt-modern .bt-chat-list .bt-home-item:has([aria-selected="true"], [class*="elected"], [class*="ctive"]) .bt-row,
+html.bt-modern .bt-chat-list .bt-row[class*="elected"],
+html.bt-modern .bt-chat-list .bt-row[class*="ctive"] {
+  border-color: #3b82f6 !important;
+  background-color: #12223f !important;
+}
+
+/* ---- Chat list: hover/selected use the same navy as home rows, never white ---- */
+html.bt-modern .bt-chat-list .bt-home-item,
+html.bt-modern .bt-chat-list .bt-home-item *:not(.bt-row):not(.bt-badge):not(.bt-badge *):not(img) {
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+html.bt-modern .bt-chat-list .bt-row {
+  background-color: #0b1628 !important;
+}
+html.bt-modern .bt-chat-list .bt-row:hover,
+html.bt-modern .bt-chat-list .bt-home-item:has([aria-selected="true"], [class*="elected"], [class*="ctive"]) .bt-row,
+html.bt-modern .bt-chat-list .bt-row[class*="elected"],
+html.bt-modern .bt-chat-list .bt-row[class*="ctive"] {
+  background-color: #12203a !important;
+  border-color: #22324f !important;
+}
+
+/* Hover: skip Toddle's fade to white so the navy is applied straight away. */
+html.bt-modern [data-message],
+html.bt-modern [data-message] * {
+  transition-property: transform, opacity, color, border-color !important;
+}
+html.bt-modern [data-message]:hover {
+  background-color: #12203a !important;
+}
+
+/* Message box placeholder ("Write a message") is a separate layer: pad it too. */
+html.bt-modern [class*="laceholder"],
+html.bt-modern .public-DraftEditorPlaceholder-root,
+html.bt-modern .ql-editor.ql-blank::before {
+  padding: 12px 14px !important;
+  box-sizing: border-box !important;
+  line-height: 1.45 !important;
+}
+html.bt-modern .public-DraftEditor-content,
+html.bt-modern .ql-editor {
+  padding: 12px 14px !important;
+  box-sizing: border-box !important;
+}
+
+/* Events panel: space between the date, time and title columns.
+   gap only affects flex/grid rows, so other elements are unchanged. */
+html.bt-modern [class*="Event"],
+html.bt-modern [class*="event"] {
+  column-gap: 16px !important;
+}

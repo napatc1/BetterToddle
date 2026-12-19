@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "BetterToddle",
+  "version": "1.2.0",
+  "description": "Unofficial add-on for Toddle: modern dark blue theme, list layouts, dark mode, faster loading and image pasting.",
+  "permissions": [
+    "storage",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "https://*.toddleapp.com/*",
+    "https://toddleapp.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.toddleapp.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "trackers",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "BetterToddle"
+  }
+}
