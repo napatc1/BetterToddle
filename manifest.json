@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "BetterToddle",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Unofficial add-on for Toddle: modern dark blue theme, list layouts, dark mode, faster loading and image pasting.",
   "permissions": [
     "storage",
