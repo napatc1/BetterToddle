@@ -35,7 +35,7 @@ jobs:
         if: steps.check.outputs.exists == 'false'
         run: |
           mkdir -p dist/BetterToddle
-          cp manifest.json background.js rules.json content.js content.css popup.html popup.js README.md dist/BetterToddle/
+          cp -r manifest.json background.js rules.json content.js content.css popup.html popup.js README.md icons dist/BetterToddle/
           cd dist && zip -r "BetterToddle-${{ steps.v.outputs.version }}.zip" BetterToddle
 
       - name: Create release
