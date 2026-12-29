@@ -103,17 +103,53 @@
     if (el.classList.contains("bt-spinner") || el.closest(".bt-spinner, .emoji-mart, #bt-quickbar")) return;
     const r = el.getBoundingClientRect();
     if (r.width < 16 || r.width > 80 || Math.abs(r.width - r.height) > 6) return;
-    // The loader sits in the middle of the screen; tile icons and badges don't.
-    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-    if (Math.abs(cx - innerWidth / 2) > innerWidth * 0.12 || Math.abs(cy - innerHeight / 2) > innerHeight * 0.15) return;
     const cs = getComputedStyle(el);
-    const animated = cs.animationName !== "none" ||
-      Array.from(el.querySelectorAll("*")).some((c) => getComputedStyle(c).animationName !== "none");
+    const loops = (n) => getComputedStyle(n).animationIterationCount.split(",").some((v) => v.trim() === "infinite") &&
+      getComputedStyle(n).animationName !== "none";
+    const animated = loops(el) || Array.from(el.querySelectorAll("*")).some(loops) ||
+      cs.animationName !== "none" || Array.from(el.querySelectorAll("*")).some((c) => getComputedStyle(c).animationName !== "none");
     if (!animated) return;
     const round = parseFloat(cs.borderRadius) >= r.width / 2 - 1 || el.tagName.toLowerCase() === "svg";
     if (!round) return;
+    // The page loader sits in the middle of the screen. A ball anywhere else (for
+    // example inside a card while its tabs reload) must loop forever to count, so
+    // tile icons with one-off entrance animations are left alone.
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const centred = Math.abs(cx - innerWidth / 2) <= innerWidth * 0.12 && Math.abs(cy - innerHeight / 2) <= innerHeight * 0.15;
+    if (!centred && !(loops(el) || Array.from(el.querySelectorAll("*")).some(loops))) return;
     el.classList.add("bt-spinner");
-    showLoaderLine();
+    if (centred) showLoaderLine();
+    else addInlineLine(el);
+  }
+
+  // A small sliding line drawn over a ball that is not in the middle of the screen.
+  const inlineLines = new Map();
+  let inlineWatch = null;
+  function addInlineLine(el) {
+    el.classList.add("bt-spinner-inline");
+    const line = document.createElement("div");
+    line.className = "bt-inline-loader";
+    line.innerHTML = "<span></span>";
+    document.documentElement.appendChild(line);
+    inlineLines.set(el, line);
+    if (inlineWatch) return;
+    inlineWatch = setInterval(() => {
+      inlineLines.forEach((ln, ball) => {
+        const r = ball.getBoundingClientRect();
+        if (!ball.isConnected || r.width === 0 || r.height === 0) {
+          ln.remove();
+          inlineLines.delete(ball);
+          return;
+        }
+        ln.style.left = r.left + r.width / 2 - 32 + "px";
+        ln.style.top = r.top + r.height / 2 - 1.5 + "px";
+      });
+      if (!inlineLines.size) { clearInterval(inlineWatch); inlineWatch = null; }
+    }, 100);
+    // Place it immediately too.
+    const r0 = el.getBoundingClientRect();
+    line.style.left = r0.left + r0.width / 2 - 32 + "px";
+    line.style.top = r0.top + r0.height / 2 - 1.5 + "px";
   }
 
   // A real line element in the middle of the screen, shown while any loader is
@@ -128,7 +164,7 @@
     }
     if (loaderWatch) return;
     loaderWatch = setInterval(() => {
-      const visible = Array.from(document.querySelectorAll(".bt-spinner")).some((el) => {
+      const visible = Array.from(document.querySelectorAll(".bt-spinner:not(.bt-spinner-inline)")).some((el) => {
         const r = el.getBoundingClientRect();
         return el.isConnected && r.width > 0 && r.height > 0;
       });
@@ -148,14 +184,35 @@
     markSpinner(root);
     root.querySelectorAll("*").forEach((el) => markSpinner(el));
   }
-  new MutationObserver((muts) => {
-    muts.forEach((m) => m.addedNodes.forEach((n) => {
+  // New elements are queued and handled once per frame, so a busy page isn't
+  // scanned again and again for every single insertion.
+  const pendingNodes = new Set();
+  let flushScheduled = false;
+  function flushNodes() {
+    flushScheduled = false;
+    const modern = document.documentElement.classList.contains("bt-modern");
+    let budget = 1500; // elements per frame; the rest waits for the next frame
+    for (const n of pendingNodes) {
+      pendingNodes.delete(n);
+      if (!n.isConnected) continue;
       scanSpinners(n);
-      if (n.nodeType === 1 && document.documentElement.classList.contains("bt-modern")) {
+      if (modern) {
         darkenBackground(n);
-        n.querySelectorAll("*").forEach(darkenBackground);
+        const all = n.querySelectorAll("*");
+        for (let i = 0; i < all.length && budget > 0; i++, budget--) darkenBackground(all[i]);
       }
-    }));
+      if (budget <= 0) break;
+    }
+    if (pendingNodes.size) scheduleFlush();
+  }
+  function scheduleFlush() {
+    if (flushScheduled) return;
+    flushScheduled = true;
+    requestAnimationFrame(flushNodes);
+  }
+  new MutationObserver((muts) => {
+    muts.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1) pendingNodes.add(n); }));
+    if (pendingNodes.size) scheduleFlush();
   }).observe(document.documentElement, { childList: true, subtree: true });
 
   // Fast check for new elements: only turns light backgrounds navy, so white
@@ -191,9 +248,18 @@
     const t = e.target;
     if (t && t.nodeType === 1) setTimeout(() => darkenAround(t), 50);
   }, true);
+  const classChanged = new Set();
+  let classFlush = false;
   new MutationObserver((muts) => {
     if (!document.documentElement.classList.contains("bt-modern")) return;
-    muts.forEach((m) => { if (m.target.nodeType === 1) darkenBackground(m.target); });
+    muts.forEach((m) => { if (m.target.nodeType === 1) classChanged.add(m.target); });
+    if (classFlush || !classChanged.size) return;
+    classFlush = true;
+    requestAnimationFrame(() => {
+      classFlush = false;
+      classChanged.forEach((el) => { if (el.isConnected) darkenBackground(el); });
+      classChanged.clear();
+    });
   }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"], subtree: true });
 
   // Small light labels (dates, tags like "All day") become transparent rather

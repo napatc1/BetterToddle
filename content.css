@@ -1,3 +1,6 @@
+@font-face{font-family:"BT Inter";font-weight:400;font-style:normal;font-display:swap;src:url("chrome-extension://__MSG_@@extension_id__/fonts/inter-latin-400-normal.woff2") format("woff2");}
+@font-face{font-family:"BT Inter";font-weight:600;font-style:normal;font-display:swap;src:url("chrome-extension://__MSG_@@extension_id__/fonts/inter-latin-600-normal.woff2") format("woff2");}
+@font-face{font-family:"BT Inter";font-weight:700;font-style:normal;font-display:swap;src:url("chrome-extension://__MSG_@@extension_id__/fonts/inter-latin-700-normal.woff2") format("woff2");}
 /* ---- Dark mode (html.bt-dark) ----
    A real dark theme for light pages: dark background and light text on the page
    body, and native form controls and scrollbars switch to dark. Images and
@@ -136,7 +139,7 @@ html.bt-modern {
   color-scheme: dark;
 }
 html.bt-modern body {
-  font-family: "Segoe UI", system-ui, -apple-system, sans-serif !important;
+  font-family: "BT Inter", "Segoe UI", system-ui, sans-serif !important;
   background-color: var(--bt-bg) !important;
   color: var(--bt-text) !important;
   -webkit-font-smoothing: antialiased;
@@ -420,4 +423,41 @@ html.bt-modern .ql-editor {
 html.bt-modern [class*="Event"],
 html.bt-modern [class*="event"] {
   column-gap: 16px !important;
+}
+
+/* Modern font (Inter) on text elements; icon fonts are left alone. */
+html.bt-modern button, html.bt-modern input, html.bt-modern textarea, html.bt-modern select,
+html.bt-modern p, html.bt-modern a, html.bt-modern li, html.bt-modern label,
+html.bt-modern h1, html.bt-modern h2, html.bt-modern h3, html.bt-modern h4,
+html.bt-modern div:not([class*="icon" i]):not([class*="material" i]),
+html.bt-modern span:not([class*="icon" i]):not([class*="material" i]) {
+  font-family: "BT Inter", "Segoe UI", system-ui, sans-serif !important;
+  letter-spacing: -0.005em;
+}
+
+/* Small line over a loading ball inside a card or panel. */
+.bt-inline-loader {
+  position: fixed;
+  width: 64px;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(59, 130, 246, 0.18);
+  overflow: hidden;
+  z-index: 2147483000;
+  pointer-events: none;
+}
+.bt-inline-loader span {
+  position: absolute;
+  left: 12px;
+  top: 0;
+  width: 24px;
+  height: 3px;
+  border-radius: 3px;
+  background: #3b82f6;
+  animation: bt-slide-sm 1.2s ease-in-out infinite;
+}
+@keyframes bt-slide-sm {
+  0%   { transform: translateX(-12px); }
+  50%  { transform: translateX(28px); }
+  100% { transform: translateX(-12px); }
 }
