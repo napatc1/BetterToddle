@@ -368,6 +368,32 @@
     });
   }
 
+  // "Unread messages" card at the top of the Home page. It only reads the number
+  // already shown on Toddle's own Messaging badge; message text is never read.
+  function updateUnread() {
+    const right = document.querySelector('[class*="StudentCourses__deadlinesWidgetContainerV2"]');
+    if (!right) return;
+    const cards = Array.from(document.querySelectorAll('[class*="ButtonCard__container"]'));
+    const card = cards.find((c) => /messag/i.test((c.querySelector('[class*="ButtonCard__label"]') || {}).textContent || ""));
+    if (!card) return;
+    const badge = card.querySelector('[class*="ButtonCard__badgeWrapper"] span');
+    const n = badge ? parseInt((badge.textContent || "").replace(/\D/g, ""), 10) || 0 : 0;
+    let el = right.querySelector(".bt-unread");
+    if (!el) {
+      el = document.createElement("div");
+      el.className = "bt-unread";
+      el.setAttribute("role", "link");
+      el.tabIndex = 0;
+      el.innerHTML = '<span class="bt-n"></span><span class="bt-t"></span><small>Open messages</small>';
+      el.addEventListener("click", () => { const c = Array.from(document.querySelectorAll('[class*="ButtonCard__container"]')).find((x) => /messag/i.test(x.textContent || "")); if (c) c.click(); });
+      el.addEventListener("keydown", (e) => { if (e.key === "Enter") el.click(); });
+      right.insertBefore(el, right.firstChild);
+    }
+    el.classList.toggle("bt-zero", n === 0);
+    el.querySelector(".bt-n").textContent = String(n);
+    el.querySelector(".bt-t").textContent = n === 0 ? "No unread messages" : n === 1 ? "unread message" : "unread messages";
+  }
+
   function applyHomeList() {
     if (!settings.modernLook) return;
     const real = !!document.querySelector('[class*="StudentCourses__container"]');
