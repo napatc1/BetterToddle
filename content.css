@@ -630,3 +630,38 @@ html.bt-modern .bt-chat-list .bt-row:hover {
 html.bt-modern [class*="ButtonCard__container"]:active,
 html.bt-modern [class*="ClassCardV2__container"]:active { background-color: #34548d !important; }
 html.bt-modern [class*="ButtonCard__container"] *, html.bt-modern [class*="ClassCardV2__container"] * { background-color: transparent; }
+
+/* ======== Polish pass: smoother, clearer, easier ======== */
+html.bt-modern { scroll-behavior: smooth; }
+html.bt-modern *::-webkit-scrollbar { width: 10px; height: 10px; }
+html.bt-modern *::-webkit-scrollbar-track { background: transparent; }
+html.bt-modern *::-webkit-scrollbar-thumb { background: #2c4468; border-radius: 8px; border: 2px solid #0a1324; }
+html.bt-modern *::-webkit-scrollbar-thumb:hover { background: #4a7bd0; }
+html.bt-modern ::selection { background: #3b82f6; color: #fff; }
+/* clear keyboard focus */
+html.bt-modern :focus-visible { outline: 2px solid #60a5fa !important; outline-offset: 2px !important; border-radius: 8px; }
+/* page headings and section titles stand out */
+html.bt-modern [class*="MyClassList__myCoursesText"], html.bt-modern [class*="ConsolidatedDeadlinesWidget__header"] { font-weight: 700 !important; letter-spacing: .2px; color: #fff !important; }
+/* header stays readable and tidy */
+html.bt-modern [class*="Header__container"] { backdrop-filter: blur(8px); border-bottom: 1px solid #22324f !important; }
+/* tables: zebra rows, sticky header, hover highlight */
+html.bt-modern table { border-collapse: separate; border-spacing: 0; }
+html.bt-modern tbody tr:nth-child(even) td { background-color: rgba(255,255,255,.025); }
+html.bt-modern tbody tr { transition: background-color .15s ease; }
+html.bt-modern tbody tr:hover td { background-color: #1a2b4a !important; }
+html.bt-modern thead th { position: sticky; top: 0; z-index: 2; background-color: #111e36 !important; }
+/* links and icon buttons feel alive */
+html.bt-modern a { transition: color .15s ease, opacity .15s ease; }
+html.bt-modern button:not([class*="emoji-mart"]), html.bt-modern [role="button"] { transition: background-color .15s ease, transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+html.bt-modern [role="tab"] { transition: color .15s ease, background-color .15s ease; border-radius: 10px; }
+html.bt-modern [role="tab"]:hover { background-color: #1a2b4a !important; }
+/* menus, dropdowns, popovers pop in */
+@keyframes bt-pop-in { from { opacity: 0; transform: translateY(-6px) scale(.97); } to { opacity: 1; transform: none; } }
+html.bt-anim [role="menu"], html.bt-anim [role="listbox"], html.bt-anim [role="tooltip"], html.bt-anim [role="dialog"]:not([class*="UIModal"]) { animation: bt-pop-in .16s cubic-bezier(.2,.8,.2,1) both; transform-origin: top center; }
+/* every page fades up when you navigate */
+@keyframes bt-page-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+html.bt-anim main, html.bt-anim #root > div > div:not([class*="Header"]) { animation: bt-page-up .35s cubic-bezier(.2,.8,.2,1) both; }
+/* images fade in when loaded */
+html.bt-anim img { animation: bt-fade2 .3s ease-out both; }
+/* respect reduced-motion */
+@media (prefers-reduced-motion: reduce) { html.bt-anim *, html.bt-anim *::before, html.bt-anim *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
