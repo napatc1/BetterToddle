@@ -1,0 +1,41 @@
+name: Publish to Chrome Web Store
+
+# Uploads a new version to the Chrome Web Store whenever the version in manifest.json changes on main.
+# It submits the update for review automatically. Needs 4 repository secrets (see README).
+on:
+  push:
+    branches: [main]
+    paths: [manifest.json]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check secrets are set
+        id: s
+        env:
+          A: ${{ secrets.CWS_EXTENSION_ID }}
+          B: ${{ secrets.CWS_CLIENT_ID }}
+          C: ${{ secrets.CWS_CLIENT_SECRET }}
+          D: ${{ secrets.CWS_REFRESH_TOKEN }}
+        run: |
+          if [ -n "$A" ] && [ -n "$B" ] && [ -n "$C" ] && [ -n "$D" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "ok=false" >> "$GITHUB_OUTPUT"; echo "::warning::CWS secrets are not set, skipping upload."; fi
+
+      - name: Build store zip
+        if: steps.s.outputs.ok == 'true'
+        run: |
+          zip -r store.zip manifest.json background.js rules.json content.js content.css palette.js popup.html popup.js icons fonts
+
+      - name: Upload and submit for review
+        if: steps.s.outputs.ok == 'true'
+        uses: mnao305/chrome-extension-upload@v5.0.0
+        with:
+          file-path: store.zip
+          extension-id: ${{ secrets.CWS_EXTENSION_ID }}
+          client-id: ${{ secrets.CWS_CLIENT_ID }}
+          client-secret: ${{ secrets.CWS_CLIENT_SECRET }}
+          refresh-token: ${{ secrets.CWS_REFRESH_TOKEN }}
+          publish: true

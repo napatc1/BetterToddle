@@ -25,3 +25,7 @@ Chrome may show a notice about developer-mode extensions at startup. That is nor
 
 ## Notes
 Toddle's page structure isn't public, so the styling works by detecting colours and common patterns. Some parts of the site may look off; switch **Modern look** off in the popup to go back to the normal style.
+
+## Automatic Chrome Web Store uploads
+Pushing a higher `version` in `manifest.json` to `main` builds a store zip and submits it to the Chrome Web Store for review (`.github/workflows/publish-cws.yml`).
+Repository secrets needed: `CWS_EXTENSION_ID`, `CWS_CLIENT_ID`, `CWS_CLIENT_SECRET`, `CWS_REFRESH_TOKEN`.
