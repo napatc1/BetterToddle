@@ -737,3 +737,41 @@ html.bt-anim.bt-chat-a [data-message]:nth-last-child(12), html.bt-anim.bt-chat-b
 html.bt-modern [class*="StudentCourses__"], html.bt-modern [class*="MyClassList__"],
 html.bt-modern [class*="ButtonCard__"], html.bt-modern [class*="ClassCardV2__"],
 html.bt-modern [class*="EventCard__container"], html.bt-modern .bt-row, html.bt-modern .bt-unread { box-sizing: border-box !important; }
+
+/* ======== Sidebar: use the full width so names fit; spaced-out events ======== */
+html.bt-modern [class*="StudentCourses__outerLeftContainer"] {
+  flex: 0 0 320px !important; width: 320px !important; min-width: 320px !important; max-width: 320px !important;
+  padding: 14px !important; margin: 0 !important; overflow-x: hidden !important; scrollbar-width: thin; scrollbar-color: #2c4468 transparent;
+}
+html.bt-modern [class*="StudentCourses__outerLeftContainer"]::-webkit-scrollbar { width: 6px; }
+html.bt-modern [class*="StudentCourses__leftContainerWithWidget"],
+html.bt-modern [class*="StudentCourses__leftInnerContainer"],
+html.bt-modern [class*="StudentCourses__announcementButtonContainer"],
+html.bt-modern [class*="StudentCourses__classesContainer"],
+html.bt-modern [class*="MyClassList__container"],
+html.bt-modern [class*="MyClassList__courseCardsCon"] {
+  padding: 0 !important; margin-left: 0 !important; margin-right: 0 !important; margin-top: 0 !important;
+  width: 100% !important; min-width: 0 !important; max-width: none !important; flex: 0 0 auto !important; overflow: visible !important;
+}
+html.bt-modern [class*="StudentCourses__leftContainerWithWidget"],
+html.bt-modern [class*="StudentCourses__leftInnerContainer"] { display: block !important; height: auto !important; }
+html.bt-modern [class*="StudentCourses__announcementButtonContainer"] { margin-bottom: 18px !important; }
+html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ButtonCard__container"] { gap: 10px !important; padding: 6px 10px !important; }
+html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ButtonCard__leftContainer"],
+html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ButtonCard__iconContainer"] { margin: 0 !important; min-width: 0 !important; }
+html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ButtonCard__rightContainer"],
+html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ButtonCard__labelContainer"],
+html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ButtonCard__labelBadgeContainer"] { margin: 0 !important; padding: 0 !important; min-width: 0 !important; max-width: none !important; }
+html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ButtonCard__labelContainer"],
+html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ButtonCard__labelBadgeContainer"] { width: 100% !important; }
+html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ButtonCard__label"],
+html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ClassCardV2__labelV2"] { font-size: 14px !important; line-height: 20px !important; }
+html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ButtonCard__rightIconContainer"] { flex: 0 0 auto !important; margin-right: 0 !important; padding: 0 !important; }
+html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ButtonCard__rightIconContainer"]:not(:has(span)) { display: none !important; }
+html.bt-modern [class*="MyClassList__myCoursesHeader"] { display: flex !important; align-items: center !important; justify-content: space-between !important; width: 100% !important; padding: 0 4px !important; margin: 0 0 10px !important; }
+html.bt-modern [class*="MyClassList__myCoursesText"] { white-space: nowrap !important; font-size: 15px !important; line-height: 20px !important; }
+html.bt-modern [class*="CalendarWidget__body"] { display: flex !important; flex-direction: column !important; gap: 8px !important; padding-top: 10px !important; }
+html.bt-modern [class*="EventCard__container"] { margin: 0 !important; padding-left: 14px !important; padding-right: 14px !important; border-radius: 10px !important; flex: 0 0 auto !important; }
+@media (max-width: 900px) {
+  html.bt-modern [class*="StudentCourses__outerLeftContainer"] { flex: 0 0 auto !important; width: 100% !important; min-width: 0 !important; max-width: none !important; }
+}
