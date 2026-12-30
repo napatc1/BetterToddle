@@ -139,7 +139,7 @@ html.bt-modern {
   color-scheme: dark;
 }
 html.bt-modern body {
-  font-family: "BT Inter", "Segoe UI", system-ui, sans-serif !important;
+  font-family: "BT Inter", "Segoe UI", "Leelawadee UI", system-ui, sans-serif !important;
   background-color: var(--bt-bg) !important;
   color: var(--bt-text) !important;
   -webkit-font-smoothing: antialiased;
@@ -431,7 +431,7 @@ html.bt-modern p, html.bt-modern a, html.bt-modern li, html.bt-modern label,
 html.bt-modern h1, html.bt-modern h2, html.bt-modern h3, html.bt-modern h4,
 html.bt-modern div:not([class*="icon" i]):not([class*="material" i]),
 html.bt-modern span:not([class*="icon" i]):not([class*="material" i]) {
-  font-family: "BT Inter", "Segoe UI", system-ui, sans-serif !important;
+  font-family: "BT Inter", "Segoe UI", "Leelawadee UI", system-ui, sans-serif !important;
   letter-spacing: -0.005em;
 }
 
@@ -683,8 +683,6 @@ html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ButtonCard
 html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ButtonCard__leftContainer"],
 html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ButtonCard__iconContainer"] { width: 32px !important; height: 32px !important; flex-basis: 32px !important; }
 html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ClassCardV2__container"] { min-height: 48px !important; padding: 6px 12px !important; border-radius: 10px !important; }
-html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ClassCardV2__learningCourseProfileImageAvatarClass"],
-html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ClassCardV2__learningCourseProfileImageAvatarClass"] * { width: 32px !important; height: 32px !important; min-width: 32px !important; flex-basis: 32px !important; }
 html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ClassCardV2__subTextV2"] { display: none !important; }
 html.bt-modern [class*="MyClassList__courseCardsCon"] { gap: 6px !important; }
 html.bt-modern [class*="MyClassList__myCoursesHeader"] { margin: 6px 0 8px !important; }
@@ -787,3 +785,51 @@ html.bt-modern .bt-cards [data-bt-card="notifications"]:not(.bt-zero) .bt-n { ba
 html.bt-modern .bt-cards [data-bt-card="calendar"] .bt-n { background: #7c5cff; border-radius: 10px; }
 /* The real buttons stay in place but invisible, so their pop-ups still open in the right spot. */
 html.bt-modern.bt-cards-on [class*="Header__menuButtonContainer"] { opacity: 0 !important; pointer-events: none !important; width: 0 !important; min-width: 0 !important; padding: 0 !important; margin: 0 !important; border: 0 !important; overflow: hidden !important; }
+
+/* ======== Type and icon clean-up ======== */
+@font-face{font-family:"BT Inter";font-weight:500;font-style:normal;font-display:swap;src:url("chrome-extension://__MSG_@@extension_id__/fonts/inter-latin-500-normal.woff2") format("woff2");}
+/* Menu icons: Toddle's artwork has a wide soft-shadow border, so the icon itself is
+   tiny. Drop the shadow, enlarge the artwork and sit it on an even tile. */
+html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ButtonCard__leftContainer"],
+html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ButtonCard__iconContainer"] {
+  width: 34px !important; height: 34px !important; min-width: 34px !important; flex: 0 0 34px !important;
+}
+html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ButtonCard__iconContainer"] {
+  background: #0e1a31 !important; border-radius: 9px !important; overflow: hidden !important; box-shadow: none !important;
+}
+html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ButtonCard__iconContainer"] svg,
+html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ButtonCard__iconContainer"] img {
+  width: 32px !important; height: 32px !important; flex: none !important; transform: scale(1.35); filter: none !important;
+}
+html.bt-modern [class*="ButtonCard__iconContainer"] svg [filter] { filter: none !important; }
+/* Class icons: every kind (picture, line icon, letters) gets the same tile. */
+html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ClassCardV2__learningCourseProfileImageAvatarClass"],
+html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ClassCardV2__learningCourseProfileImageAvatarClass"] > * {
+  width: 34px !important; height: 34px !important; min-width: 34px !important; flex: 0 0 34px !important;
+  border-radius: 9px !important; background-color: #0e1a31 !important; border: 0 !important; overflow: hidden !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  font-size: 12px !important; font-weight: 600 !important; line-height: 1 !important;
+}
+html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ClassCardV2__learningCourseProfileImageAvatarClass"] svg {
+  width: 18px !important; height: 18px !important; min-width: 0 !important; border-radius: 0 !important; overflow: visible !important;
+}
+html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ClassCardV2__learningCourseProfileImageAvatarClass"] img { width: 34px !important; height: 34px !important; border-radius: 0 !important; object-fit: cover !important; }
+html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ClassCardV2__container"] { padding: 6px 10px !important; }
+html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ClassCardV2__acronymWithTitleContainer"] { gap: 10px !important; padding: 0 !important; margin: 0 !important; }
+html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ClassCardV2__titleContainerV2"] { margin: 0 !important; }
+/* Medium weight for lists; bold only for headings and numbers. */
+html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ButtonCard__label"],
+html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ClassCardV2__labelV2"],
+html.bt-modern .bt-unread { font-size: 14px !important; font-weight: 500 !important; }
+html.bt-modern [class*="ButtonCard__badgeWrapper"] span {
+  min-width: 22px; height: 20px; padding: 0 7px !important; border-radius: 10px !important; background: #2b4270 !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important; box-sizing: border-box;
+  font-size: 12px !important; font-weight: 600 !important; line-height: 1 !important; font-variant-numeric: tabular-nums;
+}
+html.bt-modern [class*="CalendarWidget__title"], html.bt-modern [class*="ConsolidatedDeadlinesWidget__todoText"], html.bt-modern [class*="MyClassList__myCoursesText"] { font-size: 16px !important; font-weight: 600 !important; }
+html.bt-modern [class*="EventCard__date"] { font-size: 16px !important; font-weight: 600 !important; font-variant-numeric: tabular-nums; }
+html.bt-modern [class*="EventCard__monthAndDay"], html.bt-modern [class*="EventCard__eventDuration"] { font-size: 13px !important; color: #a3b5d1 !important; }
+html.bt-modern [class*="EventCard__eventName"] { font-size: 14px !important; font-weight: 500 !important; }
+html.bt-modern .bt-unread { padding: 12px 16px; }
+html.bt-modern .bt-unread .bt-n { min-width: 32px; height: 32px; font-size: 14px; font-weight: 600; }
+html.bt-modern .bt-unread small { font-size: 12px; }

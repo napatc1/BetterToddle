@@ -284,6 +284,16 @@
     document.querySelectorAll("body *").forEach(darkenEl);
   }
 
+  // Readable text colour on navy that keeps Toddle's own emphasis: main text is
+  // near-white, grey secondary text stays softer, coloured text keeps its hue.
+  function lightTextFor(color, lum) {
+    const m = color.match(/[\d.]+/g).slice(0, 3).map(Number);
+    if (Math.max(...m) - Math.min(...m) > 70) {
+      return "rgb(" + m.map((v) => Math.round(v + (255 - v) * 0.5)).join(",") + ")";
+    }
+    return lum < 0.3 ? "#eaf1fb" : "#a3b5d1";
+  }
+
   // Darkens one element: light background to navy, and text colour to match.
   function darkenEl(el) {
       if (el.tagName === "IMG" || el.tagName === "SVG" || el.tagName === "VIDEO") return;
@@ -300,7 +310,7 @@
       const ownText = Array.from(el.childNodes).some((n) => n.nodeType === 3 && n.textContent.trim());
       if (behind !== null && (el.children.length === 0 || ownText) && fg !== null) {
         if (behind > 0.6 && fg > 0.6) el.style.setProperty("color", "#1c1f26", "important");
-        else if (behind < 0.4 && fg < 0.6) el.style.setProperty("color", "#ffffff", "important");
+        else if (behind < 0.4 && fg < 0.6) el.style.setProperty("color", lightTextFor(cs.color, fg), "important");
       }
   }
 
