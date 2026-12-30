@@ -461,3 +461,43 @@ html.bt-modern span:not([class*="icon" i]):not([class*="material" i]) {
   50%  { transform: translateX(28px); }
   100% { transform: translateX(-12px); }
 }
+
+/* ---- Toddle's own stable class prefixes (found by scanning the real pages) ---- */
+html.bt-modern [class*="ButtonCard__container"],
+html.bt-modern [class*="ClassCardV2__container"],
+html.bt-modern [class*="EventCard__container"],
+html.bt-modern [class*="ConsolidatedDeadlinesWidget__item"] {
+  transition: background-color .15s ease, border-color .15s ease, transform .15s ease !important;
+}
+html.bt-modern [class*="ButtonCard__container"]:hover,
+html.bt-modern [class*="ClassCardV2__container"]:hover,
+html.bt-modern [class*="EventCard__container"]:hover,
+html.bt-modern [class*="ConsolidatedDeadlinesWidget__item"]:hover {
+  background-color: #12203a !important;
+  border-color: #3b82f6 !important;
+}
+html.bt-modern [class*="ButtonCard__container"]:active,
+html.bt-modern [class*="ClassCardV2__container"]:active {
+  transform: scale(.99);
+}
+/* Home widgets sit on the page background instead of in a white box. */
+html.bt-modern [class*="CalendarWidget__container"],
+html.bt-modern [class*="ConsolidatedDeadlinesWidget__containerV2"],
+html.bt-modern [class*="ConsolidatedDeadlinesWidget__bodyContainer"],
+html.bt-modern [class*="ConsolidatedDeadlinesWidget__cardsContainer"] {
+  background-color: transparent !important;
+}
+/* Gradebook and other full-screen pop-ups. */
+html.bt-modern [class*="UIModal__modalContent"],
+html.bt-modern [class*="StudentProgressSummary__container"],
+html.bt-modern [class*="GradingPeriodOverview__container"] {
+  background-color: #0a1324 !important;
+}
+html.bt-modern [class*="GradingPeriodOverview__tableContainer"] thead {
+  background-color: #111e36 !important;
+}
+html.bt-modern [class*="GradingPeriodOverview__tableContainer"] tbody tr:hover td {
+  background-color: #12203a !important;
+}
+/* The "This page couldn't load" box is a hidden fallback; never show it over the page. */
+html.bt-modern .bootMessage { display: none !important; }
