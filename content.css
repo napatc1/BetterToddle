@@ -703,3 +703,32 @@ html.bt-modern .bt-unread:hover { transform: translateY(-2px); background: linea
 html.bt-modern .bt-unread .bt-n { min-width: 34px; height: 34px; border-radius: 17px; display: inline-flex; align-items: center; justify-content: center; background: #3b82f6; color: #fff; font-weight: 700; }
 html.bt-modern .bt-unread.bt-zero .bt-n { background: #22324f; color: #8da2c0; }
 html.bt-modern .bt-unread small { margin-left: auto; color: #8da2c0; font-weight: 500; }
+
+/* ======== Page and chat change animations ======== */
+@keyframes bt-route-a { from { opacity: 0; transform: translateY(14px) scale(.995); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes bt-route-b { from { opacity: 0; transform: translateY(14px) scale(.995); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+html.bt-anim.bt-route-a main, html.bt-anim.bt-route-a #root > div > div:not([class*="Header"]) { animation: bt-route-a .45s cubic-bezier(.2,.8,.2,1) both !important; }
+html.bt-anim.bt-route-b main, html.bt-anim.bt-route-b #root > div > div:not([class*="Header"]) { animation: bt-route-b .45s cubic-bezier(.2,.8,.2,1) both !important; }
+/* thin loading bar across the top on every page change */
+@keyframes bt-bar-a { 0% { transform: scaleX(0); opacity: 1; } 70% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes bt-bar-b { 0% { transform: scaleX(0); opacity: 1; } 70% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+html.bt-anim.bt-route-a::before, html.bt-anim.bt-route-b::before { content: ""; position: fixed; left: 0; top: 0; height: 3px; width: 100%; z-index: 2147483200; background: linear-gradient(90deg, #3b82f6, #60a5fa, #a78bfa); transform-origin: left; pointer-events: none; }
+html.bt-anim.bt-route-a::before { animation: bt-bar-a .7s ease-out both; }
+html.bt-anim.bt-route-b::before { animation: bt-bar-b .7s ease-out both; }
+/* switching chats: messages rise in one after another */
+@keyframes bt-msg-a { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes bt-msg-b { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+html.bt-anim.bt-chat-a [data-message] { animation: bt-msg-a .4s cubic-bezier(.2,.8,.2,1) both; }
+html.bt-anim.bt-chat-b [data-message] { animation: bt-msg-b .4s cubic-bezier(.2,.8,.2,1) both; }
+html.bt-anim.bt-chat-a [data-message]:nth-last-child(1), html.bt-anim.bt-chat-b [data-message]:nth-last-child(1) { animation-delay: 0ms; }
+html.bt-anim.bt-chat-a [data-message]:nth-last-child(2), html.bt-anim.bt-chat-b [data-message]:nth-last-child(2) { animation-delay: 35ms; }
+html.bt-anim.bt-chat-a [data-message]:nth-last-child(3), html.bt-anim.bt-chat-b [data-message]:nth-last-child(3) { animation-delay: 70ms; }
+html.bt-anim.bt-chat-a [data-message]:nth-last-child(4), html.bt-anim.bt-chat-b [data-message]:nth-last-child(4) { animation-delay: 105ms; }
+html.bt-anim.bt-chat-a [data-message]:nth-last-child(5), html.bt-anim.bt-chat-b [data-message]:nth-last-child(5) { animation-delay: 140ms; }
+html.bt-anim.bt-chat-a [data-message]:nth-last-child(6), html.bt-anim.bt-chat-b [data-message]:nth-last-child(6) { animation-delay: 175ms; }
+html.bt-anim.bt-chat-a [data-message]:nth-last-child(7), html.bt-anim.bt-chat-b [data-message]:nth-last-child(7) { animation-delay: 210ms; }
+html.bt-anim.bt-chat-a [data-message]:nth-last-child(8), html.bt-anim.bt-chat-b [data-message]:nth-last-child(8) { animation-delay: 245ms; }
+html.bt-anim.bt-chat-a [data-message]:nth-last-child(9), html.bt-anim.bt-chat-b [data-message]:nth-last-child(9) { animation-delay: 280ms; }
+html.bt-anim.bt-chat-a [data-message]:nth-last-child(10), html.bt-anim.bt-chat-b [data-message]:nth-last-child(10) { animation-delay: 315ms; }
+html.bt-anim.bt-chat-a [data-message]:nth-last-child(11), html.bt-anim.bt-chat-b [data-message]:nth-last-child(11) { animation-delay: 350ms; }
+html.bt-anim.bt-chat-a [data-message]:nth-last-child(12), html.bt-anim.bt-chat-b [data-message]:nth-last-child(12) { animation-delay: 385ms; }

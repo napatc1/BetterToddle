@@ -585,3 +585,35 @@
   if (document.body) start();
   else document.addEventListener("DOMContentLoaded", start, { once: true });
 })();
+
+// ---- Page and chat change animations (BetterToddle) ----
+(() => {
+  const h = document.documentElement;
+  let flip = 0, timer = 0, chatTimer = 0, lastHref = location.href;
+  const on = () => h.classList.contains("bt-anim");
+  function routeAnim() {
+    if (!on()) return;
+    flip ^= 1;
+    h.classList.remove("bt-route-a", "bt-route-b");
+    void h.offsetWidth;
+    h.classList.add(flip ? "bt-route-a" : "bt-route-b");
+    clearTimeout(timer);
+    timer = setTimeout(() => h.classList.remove("bt-route-a", "bt-route-b"), 900);
+  }
+  function chatAnim() {
+    if (!on()) return;
+    flip ^= 1;
+    h.classList.remove("bt-chat-a", "bt-chat-b");
+    void h.offsetWidth;
+    h.classList.add(flip ? "bt-chat-a" : "bt-chat-b");
+    clearTimeout(chatTimer);
+    chatTimer = setTimeout(() => h.classList.remove("bt-chat-a", "bt-chat-b"), 900);
+  }
+  setInterval(() => { if (location.href !== lastHref) { lastHref = location.href; routeAnim(); } }, 120);
+  window.addEventListener("popstate", () => setTimeout(routeAnim, 0));
+  // Clicking a chat in the list: animate the conversation that opens.
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    if (t && t.closest && t.closest(".bt-chat-list .bt-home-item, [class*='ChatList'] [role='button'], [class*='Conversation'] [role='button']")) setTimeout(chatAnim, 60);
+  }, true);
+})();
