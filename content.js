@@ -371,34 +371,79 @@
     });
   }
 
-  // "Unread messages" card at the top of the Home page. It only reads the number
-  // already shown on Toddle's own Messaging badge; message text is never read.
-  function updateUnread() {
-    const right = document.querySelector('[class*="StudentCourses__deadlinesWidgetContainerV2"]');
-    if (!right) return;
-    const cards = Array.from(document.querySelectorAll('[class*="ButtonCard__container"]'));
-    const card = cards.find((c) => /messag/i.test((c.querySelector('[class*="ButtonCard__label"]') || {}).textContent || ""));
-    if (!card) return;
-    const badge = card.querySelector('[class*="ButtonCard__badgeWrapper"] span');
-    const n = badge ? parseInt((badge.textContent || "").replace(/\D/g, ""), 10) || 0 : 0;
-    let el = right.querySelector(".bt-unread");
-    if (!el) {
-      el = document.createElement("div");
-      el.className = "bt-unread";
-      el.setAttribute("role", "link");
-      el.tabIndex = 0;
-      el.innerHTML = '<span class="bt-n"></span><span class="bt-t"></span><small>Open messages</small>';
-      el.addEventListener("click", () => { const c = Array.from(document.querySelectorAll('[class*="ButtonCard__container"]')).find((x) => /messag/i.test(x.textContent || "")); if (c) c.click(); });
-      el.addEventListener("keydown", (e) => { if (e.key === "Enter") el.click(); });
-      right.insertBefore(el, right.firstChild);
+  // Cards at the top of the Home page: unread messages, notifications, daily
+  // calendar. They only read the numbers on Toddle's own badges, and clicking one
+  // presses Toddle's own button.
+  const HOME_CARDS = [
+    {
+      id: "messages", hint: "Open messages", hasCount: true,
+      find: () => Array.from(document.querySelectorAll('[class*="ButtonCard__container"]'))
+        .find((c) => /messag/i.test((c.querySelector('[class*="ButtonCard__label"]') || {}).textContent || "")),
+      count: (b) => b.querySelector('[class*="ButtonCard__badgeWrapper"] span'),
+      label: (n) => (n === "0" ? "No unread messages" : n === "1" ? "unread message" : "unread messages")
+    },
+    {
+      id: "notifications", hint: "Open", hasCount: true,
+      find: () => document.querySelector('[class*="Header__iconGroup"] button[aria-label="Notification"]'),
+      count: (b) => b.querySelector("span"),
+      label: (n) => (n === "0" ? "No new notifications" : n === "1" ? "notification" : "notifications")
+    },
+    {
+      id: "calendar", hint: "Open", hasCount: false,
+      find: () => document.querySelector('[class*="Header__iconGroup"] button[aria-label="Open daily calendar"]'),
+      label: () => "Daily calendar"
     }
-    // Only write when the number changed: every write counts as a page change,
-    // and rewriting on each page change would loop forever and freeze the page.
-    if (el.dataset.btCount === String(n)) return;
-    el.dataset.btCount = String(n);
-    el.classList.toggle("bt-zero", n === 0);
-    el.querySelector(".bt-n").textContent = String(n);
-    el.querySelector(".bt-t").textContent = n === 0 ? "No unread messages" : n === 1 ? "unread message" : "unread messages";
+  ];
+  // Same events as a real click, because some of Toddle's menus open on press.
+  function pressReal(btn) {
+    const o = { bubbles: true, cancelable: true, composed: true, button: 0, pointerId: 1, pointerType: "mouse", isPrimary: true };
+    btn.dispatchEvent(new PointerEvent("pointerdown", { ...o, buttons: 1 }));
+    btn.dispatchEvent(new MouseEvent("mousedown", { ...o, buttons: 1 }));
+    btn.dispatchEvent(new PointerEvent("pointerup", o));
+    btn.dispatchEvent(new MouseEvent("mouseup", o));
+    btn.click();
+  }
+  function updateUnread() {
+    const root = document.documentElement;
+    const right = document.querySelector('[class*="StudentCourses__deadlinesWidgetContainerV2"]');
+    let moved = 0;
+    if (right) {
+      let row = right.querySelector(".bt-cards");
+      if (!row) {
+        row = document.createElement("div");
+        row.className = "bt-cards";
+        right.insertBefore(row, right.firstChild);
+      }
+      HOME_CARDS.forEach((c) => {
+        const btn = c.find();
+        let el = row.querySelector('[data-bt-card="' + c.id + '"]');
+        if (!btn) { if (el) el.remove(); return; }
+        if (!el) {
+          el = document.createElement("div");
+          el.className = "bt-unread";
+          el.dataset.btCard = c.id;
+          el.setAttribute("role", "button");
+          el.tabIndex = 0;
+          el.innerHTML = '<span class="bt-n"></span><span class="bt-t"></span><small></small>';
+          el.querySelector("small").textContent = c.hint;
+          el.addEventListener("click", () => { const b = c.find(); if (b) pressReal(b); });
+          el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } });
+          row.appendChild(el);
+        }
+        if (c.id !== "messages") moved++;
+        const badge = c.hasCount ? c.count(btn) : null;
+        const n = c.hasCount ? ((badge && badge.textContent.match(/\d+\+?/)) || ["0"])[0] : String(new Date().getDate());
+        // Only write when the number changed: every write counts as a page change,
+        // and rewriting on each page change would loop forever and freeze the page.
+        if (el.dataset.btCount === n) return;
+        el.dataset.btCount = n;
+        el.classList.toggle("bt-zero", n === "0");
+        el.querySelector(".bt-n").textContent = n;
+        el.querySelector(".bt-t").textContent = c.label(n);
+      });
+    }
+    // Hide the header buttons only while both of their cards are on the page.
+    if (root.classList.contains("bt-cards-on") !== (moved === 2)) root.classList.toggle("bt-cards-on", moved === 2);
   }
 
   function applyHomeList() {
@@ -577,6 +622,8 @@
     darkenLightBoxes();
     setTimeout(() => { if (settings.darkMode || settings.modernLook) darkenLightBoxes(); applyHomeList(); }, 400);
     watchPageChanges();
+    // Badge numbers can change without adding elements, so re-read them now and then.
+    setInterval(() => { if (settings.modernLook && !document.hidden) try { updateUnread(); } catch (e) {} }, 2000);
   }
 
   // ---- page change animation --------------------------------------------------

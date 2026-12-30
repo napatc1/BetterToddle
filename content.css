@@ -775,3 +775,15 @@ html.bt-modern [class*="EventCard__container"] { margin: 0 !important; padding-l
 @media (max-width: 900px) {
   html.bt-modern [class*="StudentCourses__outerLeftContainer"] { flex: 0 0 auto !important; width: 100% !important; min-width: 0 !important; max-width: none !important; }
 }
+
+/* ======== Home cards: messages, notifications, daily calendar ======== */
+html:not(.bt-modern) .bt-cards { display: none; }
+html.bt-modern .bt-cards { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; min-width: 0; }
+html.bt-modern .bt-cards .bt-unread { grid-column: auto; min-width: 0; }
+html.bt-modern .bt-cards .bt-t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.bt-modern .bt-cards small { white-space: nowrap; }
+html.bt-modern .bt-cards .bt-n { padding: 0 8px; box-sizing: border-box; flex: 0 0 auto; }
+html.bt-modern .bt-cards [data-bt-card="notifications"]:not(.bt-zero) .bt-n { background: #e5484d; }
+html.bt-modern .bt-cards [data-bt-card="calendar"] .bt-n { background: #7c5cff; border-radius: 10px; }
+/* The real buttons stay in place but invisible, so their pop-ups still open in the right spot. */
+html.bt-modern.bt-cards-on [class*="Header__menuButtonContainer"] { opacity: 0 !important; pointer-events: none !important; width: 0 !important; min-width: 0 !important; padding: 0 !important; margin: 0 !important; border: 0 !important; overflow: hidden !important; }
