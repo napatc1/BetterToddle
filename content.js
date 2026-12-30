@@ -396,6 +396,7 @@
 
   function applyHomeList() {
     if (!settings.modernLook) return;
+    try { updateUnread(); } catch (e) {}
     const real = !!document.querySelector('[class*="StudentCourses__container"]');
     if (!real) makeList(leaves(/^(School announcements|Messaging)$/), /\S{3,}/);
     // Sidebar class list: each has a "NN members" line.
