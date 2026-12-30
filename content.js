@@ -100,6 +100,9 @@
   // Toddle's loading ball: a small, round, animated element. Mark it so CSS can
   // hide it and show a sliding line instead.
   function markSpinner(el) {
+    // Only inside the signed-in app, and never on buttons, links or tabs (sign-in page icons animate too).
+    if (!/\/platform\//.test(location.pathname)) return;
+    if (el.closest("button, a, [role=button], [role=tab], [role=link]")) return;
     if (el.classList.contains("bt-spinner") || el.closest(".bt-spinner, .emoji-mart, #bt-quickbar")) return;
     const r = el.getBoundingClientRect();
     if (r.width < 16 || r.width > 80 || Math.abs(r.width - r.height) > 6) return;
