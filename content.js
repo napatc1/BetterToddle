@@ -370,8 +370,8 @@
 
   function applyHomeList() {
     if (!settings.modernLook) return;
-    // Home tiles.
-    makeList(leaves(/^(School announcements|Messaging)$/), /\S{3,}/);
+    const real = !!document.querySelector('[class*="StudentCourses__container"]');
+    if (!real) makeList(leaves(/^(School announcements|Messaging)$/), /\S{3,}/);
     // Sidebar class list: each has a "NN members" line.
     makeList(leaves(/^\d+ members$/), /\S{3,}/);
     const chatLabel = leaves(/^\d+ members$/)[0];
@@ -379,7 +379,7 @@
     if (chatList) chatList.classList.add("bt-chat-list");
     // My Classes cards on the home page: the grid under the "My Classes" heading.
     const heading = leaves(/^My Classes$/)[0];
-    if (heading) {
+    if (heading && !real) {
       for (let p = heading.parentElement; p && p !== document.body; p = p.parentElement) {
         const grid = Array.from(p.querySelectorAll("*")).find(
           (el) =>
