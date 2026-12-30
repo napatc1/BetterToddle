@@ -27,7 +27,7 @@ jobs:
       - name: Build store zip
         if: steps.s.outputs.ok == 'true'
         run: |
-          zip -r store.zip manifest.json background.js rules.json content.js content.css palette.js popup.html popup.js icons fonts
+          zip -r store.zip manifest.json background.js rules.json content.js content.css palette.js landing.js popup.html popup.js icons fonts
 
       - name: Upload and submit for review
         if: steps.s.outputs.ok == 'true'

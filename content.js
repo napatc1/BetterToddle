@@ -392,6 +392,10 @@
       el.addEventListener("keydown", (e) => { if (e.key === "Enter") el.click(); });
       right.insertBefore(el, right.firstChild);
     }
+    // Only write when the number changed: every write counts as a page change,
+    // and rewriting on each page change would loop forever and freeze the page.
+    if (el.dataset.btCount === String(n)) return;
+    el.dataset.btCount = String(n);
     el.classList.toggle("bt-zero", n === 0);
     el.querySelector(".bt-n").textContent = String(n);
     el.querySelector(".bt-t").textContent = n === 0 ? "No unread messages" : n === 1 ? "unread message" : "unread messages";
@@ -536,10 +540,17 @@
     true
   );
 
+  // At most one Home layout pass every 150 ms, however busy the page is.
+  let homeTimer = null;
+  function queueHomeList() {
+    if (homeTimer) return;
+    homeTimer = setTimeout(() => { homeTimer = null; applyHomeList(); }, 150);
+  }
+
   const observer = new MutationObserver(() => {
     queueImageScan();
     if (settings.darkMode || settings.modernLook) darkenLightBoxes();
-    applyHomeList();
+    queueHomeList();
     if (pendingClickAt === null) return;
     const startedAt = pendingClickAt;
     pendingClickAt = null;
