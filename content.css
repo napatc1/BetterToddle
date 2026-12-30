@@ -607,3 +607,26 @@ html.bt-modern [class*="ClassCardV2__titleContainerV2"] { overflow: hidden !impo
 html.bt-modern [class*="ClassCardV2__labelV2"], html.bt-modern [class*="ClassCardV2__subTextV2"] { color: #e6edf7 !important; }
 html.bt-modern [class*="ClassCardV2__subTextV2"] { color: #8da2c0 !important; }
 html.bt-modern [class*="ButtonCard__iconContainer"] > * { max-width: 32px !important; max-height: 32px !important; }
+
+/* ======== Lighter buttons/cards, lighter again on hover ======== */
+html.bt-modern [class*="ButtonCard__container"],
+html.bt-modern [class*="ClassCardV2__container"],
+html.bt-modern [class*="EventCard__container"],
+html.bt-modern [class*="ConsolidatedDeadlinesWidget__item"],
+html.bt-modern .bt-row,
+html.bt-modern .bt-chat-list .bt-row {
+  background-color: #1a2b4a !important;
+  border-color: #2c4468 !important;
+}
+html.bt-modern [class*="ButtonCard__container"]:hover,
+html.bt-modern [class*="ClassCardV2__container"]:hover,
+html.bt-modern [class*="EventCard__container"]:hover,
+html.bt-modern [class*="ConsolidatedDeadlinesWidget__item"]:hover,
+html.bt-modern .bt-row:hover,
+html.bt-modern .bt-chat-list .bt-row:hover {
+  background-color: #2a4272 !important;
+  border-color: #4a7bd0 !important;
+}
+html.bt-modern [class*="ButtonCard__container"]:active,
+html.bt-modern [class*="ClassCardV2__container"]:active { background-color: #34548d !important; }
+html.bt-modern [class*="ButtonCard__container"] *, html.bt-modern [class*="ClassCardV2__container"] * { background-color: transparent; }
