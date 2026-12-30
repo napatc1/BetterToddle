@@ -833,3 +833,45 @@ html.bt-modern [class*="EventCard__eventName"] { font-size: 14px !important; fon
 html.bt-modern .bt-unread { padding: 12px 16px; }
 html.bt-modern .bt-unread .bt-n { min-width: 32px; height: 32px; font-size: 14px; font-weight: 600; }
 html.bt-modern .bt-unread small { font-size: 12px; }
+
+/* ======== Even spacing (4/8/16/24) and calmer card colours ======== */
+html.bt-modern { --bt-c1: #141f35; --bt-c2: #1c2a45; --bt-c3: #243556; --bt-ln: #1f2d48; }
+html.bt-modern [class*="StudentCourses__outerContainerV2"] { padding: 0 !important; margin: 0 !important; width: 100% !important; max-width: none !important; }
+html.bt-modern [class*="StudentCourses__bodyContainerWithWidgetV2"] { padding: 24px !important; margin: 0 auto !important; gap: 24px !important; max-width: 1680px !important; }
+html.bt-modern [class*="StudentCourses__rightContainerV2"] { padding: 0 !important; margin: 0 !important; border: 0 !important; background: transparent !important; }
+html.bt-modern [class*="StudentCourses__deadlinesWidgetContainerV2"] { padding: 0 !important; margin: 0 !important; gap: 16px !important; align-items: start !important; }
+html.bt-modern [class*="StudentCourses__outerLeftContainer"] { padding: 16px 12px !important; top: 16px !important; max-height: calc(100vh - 112px) !important; background: #0d1729 !important; border: 1px solid var(--bt-ln) !important; border-radius: 16px !important; }
+/* sidebar lists */
+html.bt-modern [class*="StudentCourses__announcementButtonContainer"],
+html.bt-modern [class*="MyClassList__courseCardsCon"] { gap: 4px !important; }
+html.bt-modern [class*="StudentCourses__announcementButtonContainer"] { margin-bottom: 24px !important; }
+html.bt-modern [class*="StudentCourses__announcementButtonContainer"]::before { margin: 0 8px 8px !important; }
+html.bt-modern [class*="MyClassList__myCoursesHeader"] { padding: 0 8px !important; margin: 0 0 8px !important; }
+html.bt-modern [class*="MyClassList__myCoursesHeader"]::before { display: none !important; }
+html.bt-modern [class*="ClassCardV2__cardWithSideBorder"] { margin: 0 !important; padding: 0 !important; }
+html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ButtonCard__container"],
+html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ClassCardV2__container"] {
+  height: 46px !important; min-height: 46px !important; padding: 0 8px !important; gap: 12px !important; border-radius: 10px !important;
+}
+html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ClassCardV2__acronymWithTitleContainer"] { gap: 12px !important; }
+/* cards row and panels */
+html.bt-modern .bt-cards { gap: 16px !important; }
+html.bt-modern [class*="CalendarWidget__container"],
+html.bt-modern [class*="ConsolidatedDeadlinesWidget__containerV2"] { padding: 16px !important; margin: 0 !important; background: #0d1729 !important; border: 1px solid var(--bt-ln) !important; border-radius: 16px !important; box-sizing: border-box !important; }
+html.bt-modern [class*="GqlWithLoader__container"]:has(> [class*="ConsolidatedDeadlinesWidget__containerV2"]) { padding: 0 !important; margin: 0 !important; border: 0 !important; }
+html.bt-modern [class*="CalendarWidget__header"], html.bt-modern [class*="ConsolidatedDeadlinesWidget__todoHeader"] { padding: 0 0 12px !important; margin: 0 !important; }
+html.bt-modern [class*="CalendarWidget__body"] { padding: 0 !important; margin: 0 !important; gap: 6px !important; }
+/* colours: only a step lighter than the background, hover one step more */
+html.bt-modern [class*="ButtonCard__container"], html.bt-modern [class*="ClassCardV2__container"],
+html.bt-modern [class*="EventCard__container"], html.bt-modern [class*="ConsolidatedDeadlinesWidget__item"],
+html.bt-modern .bt-row, html.bt-modern .bt-chat-list .bt-row { background-color: var(--bt-c1) !important; border-color: transparent !important; box-shadow: none !important; }
+html.bt-modern [class*="ButtonCard__container"]:hover, html.bt-modern [class*="ClassCardV2__container"]:hover,
+html.bt-modern [class*="EventCard__container"]:hover, html.bt-modern [class*="ConsolidatedDeadlinesWidget__item"]:hover,
+html.bt-modern .bt-row:hover, html.bt-modern .bt-chat-list .bt-row:hover { background-color: var(--bt-c2) !important; border-color: transparent !important; box-shadow: none !important; transform: none !important; }
+html.bt-modern [class*="ButtonCard__container"]:active, html.bt-modern [class*="ClassCardV2__container"]:active { background-color: var(--bt-c3) !important; }
+html.bt-modern .bt-unread { background: var(--bt-c1); border-color: var(--bt-ln); padding: 14px 16px; }
+html.bt-modern .bt-unread:hover { background: var(--bt-c2); border-color: #2d4066; }
+html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ButtonCard__iconContainer"],
+html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ClassCardV2__learningCourseProfileImageAvatarClass"],
+html.bt-modern [class*="StudentCourses__outerLeftContainer"] [class*="ClassCardV2__learningCourseProfileImageAvatarClass"] > * { background-color: #202e4a !important; }
+html.bt-modern [class*="ButtonCard__badgeWrapper"] span { background: #2a3b5e !important; }
