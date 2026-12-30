@@ -6,5 +6,5 @@
   const h = location.hostname;
   if (h !== "toddleapp.com" && h !== "www.toddleapp.com") return;
   if (location.hash.includes("stay") || location.search.includes("stay")) return;
-  if (location.pathname === "/" || location.pathname === "") location.replace("https://web.toddleapp.com/");
+  if (location.pathname === "/" || location.pathname === "") location.replace("https://web.toddleapp.com/?utm_source=website&type=loginHome");
 })();
