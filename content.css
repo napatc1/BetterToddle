@@ -587,3 +587,23 @@ html.bt-anim [class*="ButtonCard__container"]:nth-child(14), html.bt-anim [class
 html.bt-anim [class*="ButtonCard__container"]:nth-child(15), html.bt-anim [class*="ClassCardV2__cardWithSideBorder"]:nth-child(15), html.bt-anim [class*="EventCard__container"]:nth-child(15), html.bt-anim [class*="ConsolidatedDeadlinesWidget__item"]:nth-child(15), html.bt-anim [class*="GradingPeriodOverview__tableContainer"] tbody tr:nth-child(15) { animation-delay: 630ms; }
 html.bt-anim [class*="ButtonCard__container"]:nth-child(16), html.bt-anim [class*="ClassCardV2__cardWithSideBorder"]:nth-child(16), html.bt-anim [class*="EventCard__container"]:nth-child(16), html.bt-anim [class*="ConsolidatedDeadlinesWidget__item"]:nth-child(16), html.bt-anim [class*="GradingPeriodOverview__tableContainer"] tbody tr:nth-child(16) { animation-delay: 675ms; }
 html.bt-nomotion *, html.bt-nomotion *::before, html.bt-nomotion *::after { animation: none !important; transition: none !important; }
+
+/* ======== Fix: squeezed columns and cropped class icons ======== */
+html.bt-modern [class*="StudentCourses__bodyContainerWithWidgetV2"] { display: flex !important; gap: 20px !important; align-items: flex-start !important; width: 100% !important; }
+html.bt-modern [class*="StudentCourses__outerLeftContainer"] { flex: 1 1 420px !important; min-width: 300px !important; width: auto !important; max-width: none !important; }
+html.bt-modern [class*="StudentCourses__leftContainerWithWidget"],
+html.bt-modern [class*="StudentCourses__leftInnerContainer"],
+html.bt-modern [class*="StudentCourses__classesContainer"],
+html.bt-modern [class*="MyClassList__container"],
+html.bt-modern [class*="MyClassList__courseCardsCon"] { width: 100% !important; max-width: none !important; min-width: 0 !important; }
+html.bt-modern [class*="StudentCourses__outerRightContainer"],
+html.bt-modern [class*="StudentCourses__rightContainer"] { flex: 0 1 340px !important; min-width: 0 !important; }
+html.bt-modern [class*="ClassCardV2__learningCourseProfileImageAvatarClass"] > *,
+html.bt-modern [class*="ClassCardV2__learningCourseProfileImageAvatarClass"] span {
+  width: 40px !important; height: 40px !important; min-width: 40px !important; border-radius: 10px !important; overflow: hidden !important; display: inline-flex !important; align-items: center !important; justify-content: center !important;
+}
+html.bt-modern [class*="ClassCardV2__learningCourseProfileImageAvatarClass"] img { width: 100% !important; height: 100% !important; object-fit: cover !important; }
+html.bt-modern [class*="ClassCardV2__titleContainerV2"] { overflow: hidden !important; }
+html.bt-modern [class*="ClassCardV2__labelV2"], html.bt-modern [class*="ClassCardV2__subTextV2"] { color: #e6edf7 !important; }
+html.bt-modern [class*="ClassCardV2__subTextV2"] { color: #8da2c0 !important; }
+html.bt-modern [class*="ButtonCard__iconContainer"] > * { max-width: 32px !important; max-height: 32px !important; }
