@@ -732,3 +732,8 @@ html.bt-anim.bt-chat-a [data-message]:nth-last-child(9), html.bt-anim.bt-chat-b 
 html.bt-anim.bt-chat-a [data-message]:nth-last-child(10), html.bt-anim.bt-chat-b [data-message]:nth-last-child(10) { animation-delay: 315ms; }
 html.bt-anim.bt-chat-a [data-message]:nth-last-child(11), html.bt-anim.bt-chat-b [data-message]:nth-last-child(11) { animation-delay: 350ms; }
 html.bt-anim.bt-chat-a [data-message]:nth-last-child(12), html.bt-anim.bt-chat-b [data-message]:nth-last-child(12) { animation-delay: 385ms; }
+
+/* Padding counts inside the width, so full-width rows never overflow and get cut off. */
+html.bt-modern [class*="StudentCourses__"], html.bt-modern [class*="MyClassList__"],
+html.bt-modern [class*="ButtonCard__"], html.bt-modern [class*="ClassCardV2__"],
+html.bt-modern [class*="EventCard__container"], html.bt-modern .bt-row, html.bt-modern .bt-unread { box-sizing: border-box !important; }
