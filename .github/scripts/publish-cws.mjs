@@ -37,6 +37,12 @@ const { access_token } = await call("Google sign-in", TOKEN_URL, {
 const headers = { Authorization: `Bearer ${access_token}` };
 const item = `v2/publishers/${process.env.CWS_PUBLISHER_ID.trim()}/items/${process.env.CWS_EXTENSION_ID.trim()}`;
 
+// Status only: read what the store has, change nothing.
+if (process.argv[2] === "status") {
+  console.log(JSON.stringify(await call("Status check", `${API}/${item}:fetchStatus`, { headers }), null, 2));
+  process.exit(0);
+}
+
 let state = (await call("Upload", `${API}/upload/${item}:upload`, {
   method: "POST", headers: { ...headers, "Content-Type": "application/zip" }, body: await readFile("store.zip")
 })).uploadState;
