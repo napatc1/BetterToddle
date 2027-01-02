@@ -28,4 +28,4 @@ Toddle's page structure isn't public, so the styling works by detecting colours 
 
 ## Automatic Chrome Web Store uploads
 Pushing a higher `version` in `manifest.json` to `main` builds a store zip and submits it to the Chrome Web Store for review (`.github/workflows/publish-cws.yml`).
-Repository secrets needed: `CWS_EXTENSION_ID`, `CWS_CLIENT_ID`, `CWS_CLIENT_SECRET`, `CWS_REFRESH_TOKEN`.
+Repository secrets needed: `CWS_EXTENSION_ID`, `CWS_PUBLISHER_ID`, `CWS_SERVICE_ACCOUNT_KEY`.
